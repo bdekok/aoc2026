@@ -1,7 +1,6 @@
-import { execFileSync } from 'node:child_process'
 import { load } from 'cheerio'
 import TurndownService from 'turndown'
-import { type Day, type Hint, type Part, ROOT } from './days.ts'
+import type { Day, Hint, Part } from './days.ts'
 
 export type Puzzle = {
   markdown: string
@@ -15,6 +14,8 @@ export type Verdict = {
   wrong: boolean
   hint?: Hint
 }
+
+const USER_AGENT = 'aoc-toolset (+https://github.com/bdekok/aoc2026)'
 
 const SELECTORS = {
   loginLink: 'a[href*="/auth/login"]',
@@ -101,7 +102,7 @@ async function request(url: string, form?: URLSearchParams): Promise<string> {
 
   const headers: Record<string, string> = {
     cookie: `session=${process.env.AOC_SESSION}`,
-    'user-agent': userAgent(),
+    'user-agent': USER_AGENT,
   }
 
   if (form) {
@@ -130,19 +131,4 @@ async function request(url: string, form?: URLSearchParams): Promise<string> {
   }
 
   return response.text()
-}
-
-function userAgent(): string {
-  try {
-    const remote = execFileSync('git', ['remote', 'get-url', 'origin'], {
-      cwd: ROOT,
-      encoding: 'utf8',
-      stdio: ['ignore', 'pipe', 'ignore'],
-    })
-    const withoutCredentials = remote.trim().replace(/\/\/[^/@]*@/, '//')
-
-    return `aoc-toolset (+${withoutCredentials})`
-  } catch {
-    throw new Error('Add a git remote first (git remote add origin …): AoC wants to know who calls')
-  }
 }

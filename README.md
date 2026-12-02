@@ -9,7 +9,6 @@ nvm use
 npm install
 npm link                      # installs the `aoc` command
 cp .env.example .env          # then paste your adventofcode.com session cookie
-git remote add origin <url>   # sent as User-Agent, as AoC asks automated tools to do
 ```
 
 ## Usage
