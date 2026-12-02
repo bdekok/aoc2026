@@ -1,9 +1,9 @@
 const colors = 'roygbv'
 
 function distance(from: string, to: string): number {
-  const steps = (colors.indexOf(to) - colors.indexOf(from) + 6) % 6
+  const steps = (colors.indexOf(to) - colors.indexOf(from) + colors.length) % colors.length
 
-  return steps === 0 ? 6 : steps
+  return steps === 0 ? colors.length : steps
 }
 
 function furthestColor(position: string, remaining: string[]): string {

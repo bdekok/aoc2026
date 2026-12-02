@@ -1,25 +1,20 @@
-const repeatedPattern = 'roygbv' as const
-const patternLength = repeatedPattern.length
+const colors = 'roygbv' as const
 
-type PatternChar = (typeof repeatedPattern)[number]
-
-function calculateSteps(from: PatternChar, to: PatternChar): number {
-  return (
-    (repeatedPattern.indexOf(to) - repeatedPattern.indexOf(from) + patternLength) % patternLength
-  )
+function calculateSteps(from: string, to: string): number {
+  return (colors.indexOf(to) - colors.indexOf(from) + colors.length) % colors.length
 }
 
-export default function part2(input: string): number {
+export default function part1(input: string): number {
   const lines = input.trimEnd().split('\n').join('')
 
-  let position: (typeof repeatedPattern)[number] = repeatedPattern[0]!
+  let position = 'r'
   let distance = 0
 
   for (const char of lines) {
     const steps = calculateSteps(position, char)
 
     if (steps === 0) {
-      distance += patternLength
+      distance += colors.length
       continue
     }
 
