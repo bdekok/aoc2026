@@ -259,11 +259,19 @@ function solveInFreshProcess(day: Day, part: Part): Promise<Solved> {
   const { solution, input } = files(day)
 
   return new Promise((resolve, reject) => {
+    let solved: Solved | undefined
     const child = fork(join(import.meta.dirname, 'solve.ts'), [solution(part), input])
-    child.once('message', (result) => resolve(result as Solved))
-    child.once('exit', (code) =>
-      reject(new Error(`Part ${part} exited (${code}) without an answer`)),
-    )
+    child.once('message', (result) => {
+      solved = result as Solved
+    })
+
+    child.once('exit', (code) => {
+      if (solved) {
+        resolve(solved)
+      } else {
+        reject(new Error(`Part ${part} exited (${code}) without an answer`))
+      }
+    })
   })
 }
 
