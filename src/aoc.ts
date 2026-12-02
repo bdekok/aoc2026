@@ -99,15 +99,30 @@ async function request(url: string, form?: URLSearchParams): Promise<string> {
     throw new Error('Set AOC_SESSION in .env (see .env.example)')
   }
 
+  const headers: Record<string, string> = {
+    cookie: `session=${process.env.AOC_SESSION}`,
+    'user-agent': userAgent(),
+  }
+
+  if (form) {
+    headers['content-type'] = 'application/x-www-form-urlencoded'
+  }
+
   const response = await fetch(url, {
     method: form ? 'POST' : 'GET',
-    body: form,
+    body: form?.toString(),
     redirect: 'manual',
-    headers: { cookie: `session=${process.env.AOC_SESSION}`, 'user-agent': userAgent() },
+    headers,
   })
 
   if (response.status === 404) {
     throw new Error(`${url} doesn't exist (yet)`)
+  }
+
+  if (form && response.status >= 300 && response.status < 400) {
+    throw new Error(
+      `AoC redirected the submission (${response.status}): check the puzzle page before trying again`,
+    )
   }
 
   if (!response.ok) {
