@@ -1,0 +1,29 @@
+{
+  "name": "aoc-toolset",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Fetch, read, solve and submit Advent of Code puzzles",
+  "type": "module",
+  "bin": {
+    "aoc": "./src/cli.ts"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "typecheck": "tsc",
+    "lint": "biome check .",
+    "format": "biome check --write ."
+  },
+  "dependencies": {
+    "@clack/prompts": "^1.9.0",
+    "cheerio": "^1.2.0",
+    "turndown": "^7.2.5"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.9",
+    "@types/node": "^24.19.4",
+    "@types/turndown": "^5.0.6",
+    "typescript": "^7.0.2"
+  }
+}

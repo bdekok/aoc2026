@@ -1,0 +1,8 @@
+node_modules/
+.env
+
+# AoC asks that puzzle text and inputs are not redistributed
+/20*/day*/puzzle.md
+/20*/day*/input.txt
+/20*/day*/example*.txt
+/20*/day*/.answers.json

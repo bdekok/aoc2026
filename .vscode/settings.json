@@ -1,0 +1,7 @@
+{
+  "workbench.editorAssociations": {
+    "**/puzzle.md": "vscode.markdown.preview.editor"
+  },
+  "editor.defaultFormatter": "biomejs.biome",
+  "editor.formatOnSave": true
+}
