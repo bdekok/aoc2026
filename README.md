@@ -18,6 +18,7 @@ git remote add origin <url>   # sent as User-Agent, as AoC asks automated tools 
 aoc                 # interactive menu
 aoc today           # fetch today's puzzle and open it in VS Code
 aoc fetch           # pick a day (or --year 2023 --day 5)
+aoc sync            # on a fresh clone: fetch puzzles and inputs for every day folder
 aoc test [part]     # run the day's tests against the example
 aoc run [part]      # run your solution on the real input
 aoc submit [part]   # submit, after confirming; part 2 appears once part 1 is right

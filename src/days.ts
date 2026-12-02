@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, relative, resolve, sep } from 'node:path'
 
 export type Part = 1 | 2
@@ -68,6 +68,17 @@ export function assertUnlocked(day: Day): void {
     const hours = Math.floor(minutesLeft / 60)
     throw new Error(`${label(day)} unlocks in ${hours}h ${minutesLeft % 60}m`)
   }
+}
+
+export function daysInRepo(): Day[] {
+  const years = readdirSync(ROOT).filter((folder) => YEAR_FOLDER.test(folder))
+
+  return years.flatMap((year) =>
+    readdirSync(join(ROOT, year))
+      .map((folder) => folder.match(DAY_FOLDER)?.[1])
+      .filter((day) => day !== undefined)
+      .map((day) => toDay(year, day)),
+  )
 }
 
 export function dayFromCwd(): Day | undefined {

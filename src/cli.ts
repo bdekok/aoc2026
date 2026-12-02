@@ -9,6 +9,7 @@ import {
   assertUnlocked,
   type Day,
   dayFromCwd,
+  daysInRepo,
   files,
   label,
   loadHistory,
@@ -27,7 +28,7 @@ type Solved = { answer: string; ms: number }
 type MenuAction = 'fetch' | 'test' | 'run' | 'submit' | 'pick' | 'quit'
 
 const USAGE =
-  'aoc [today | fetch | test [part] | run [part] | submit [part]] [--year Y] [--day D] [--force]'
+  'aoc [today | fetch | sync | test [part] | run [part] | submit [part]] [--year Y] [--day D] [--force]'
 
 const envFile = join(ROOT, '.env')
 
@@ -58,6 +59,8 @@ async function main(command: string | undefined, partArg: string | undefined): P
       return menu()
     case 'today':
       return fetchAndOpen(todayOrThrow())
+    case 'sync':
+      return syncRepo()
     case 'fetch':
       return fetchAndOpen(await chooseDay())
     case 'test':
@@ -118,6 +121,16 @@ async function runMenuAction(action: MenuAction, day: Day): Promise<void> {
     case 'submit':
       return submit(day)
   }
+}
+
+async function syncRepo(): Promise<void> {
+  const days = daysInRepo()
+
+  for (const day of days) {
+    await fetchDay(day)
+  }
+
+  log.success(`All ${days.length} days have their puzzle and input`)
 }
 
 async function fetchAndOpen(day: Day): Promise<void> {
